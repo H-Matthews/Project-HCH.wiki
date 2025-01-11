@@ -1,6 +1,13 @@
 # Summary
 This page takes an indepth look at how the internals of the Logging Library work. The first section gives a high level overview on how to use the component.
 
+### Classes Covered
+1. Logging
+2. LogSinksI
+3. TextFileSinks
+    - The ColorConsoleSink is used the same as TextFileSinks in the examples, just a different constructor
+4. LogRegistry
+
 ### QuickStart
 This section gives a couple of examples on how to use the logging library
 
@@ -8,23 +15,34 @@ This section gives a couple of examples on how to use the logging library
 ```
 #include "utility/inc/Logging/TextFileSink.hpp"
 
-// Create Logger
+// Step 1. Create Logger
 auto testLogger = std::make_shared<Utility::Logger>("TestLogger");
 
-// Setup TextFileSink
+// Step 2. Setup TextFileSink
 auto textFileSink = std::make_shared< Utility::TextFileSink >( "./Test", "Test", ".log" );
 textFileSink->setSinkLogLevel(Utility::LogLevel::DEBUG);
 
-// Attach Sink to Logger Object
+// Step 3. Attach Sink to Logger Object
 testLogger->addSink(textFileSink);
 
-// Register Logger with Registry
+// Step 4. Register Logger with Registry
 Utility::LogRegistry::instance()->registerLogger(testLogger);
 
+// Step 5. Logging Call
 testLogger->logInfo("This is a Test Message");
 ```
 ##### Description
-The code above does the following. First, it creates a Logger object. At this point if you were to try and log something with it, it wouldnt work due to having no SINK. The sink that you attach to the logger dictates how your log message is logged. Second, we will create a TextFileSink since we would like to log messages to a textfile. Third, we attach the sink to the Logger object.Finally, after all this set up, we can now use the logger object to log any message that we wish. Then we register the logger to the LogRegistry, which is a singleton class design and can be obtained from anywhere. This allows us to retrieve logger objects no matter where we are in the program. It is important to note that we can attach as many sinks to the Logger object as we would like.
+The code above does the following. 
+1. Create a Logger Object. 
+    - At this point if you were to try and log something with it, it wouldnt work due to having
+      SINK. The sink that you attach to the logger dictates how your log message is logged.
+2. Create the TextfileSink since we would like to log messages to a textfile. 
+3. Attach the sink to the logger object.
+    - You can also use the addSinks() method to add multiple sinks
+4. Register logger with the LogRegistry class.
+    - LogRegistry is a singleton class design, which allows us to pull the registry from anywhere in the program, and obtain a Logger Object.
+5. We are now able to use the logger object to log any messages that we wish.
+    - We can log at the following Log Levels DEBUG, INFO, WARN, ERROR
 
 #### Ex.2 Using Factory Functions to create loggers
 ```
@@ -37,6 +55,9 @@ The factory function was created to reduce the amount of "setup" needed to get a
 
 ### In-depth Knowledge
 The Core class of the library is called Logger. The logger class contains a global log level, a vector of pointers of type LogSinksI, and the name of the logger. Sinks are the most integral part of the logger class without them, our logs would not go anywhere. They essentially choose the "destination" of where our log message goes. LoggerName is used for identifying the logger that we want to use, and the GlobalLogLevel enables us to choose what our logger can log.
+
+#### Responsibilities
+1. Create objects that allow us to log messages to multiple destinations (sinks).
 
 #### LogSinks
 The terminology for "Sink" comes from the Spdlog library, which I used for inspiration on how to write a proper logging library. They are essentially the logging strategy that the logger can use. For example, we currently support two types of LoggerSinks ColorConsoleSink and TextFileSink. They both inherit from LogSinksI and implement the function sinkData.The Logger Class does not care how the sinks operate. It takes the necessary logging message and forwards it to each of the loggers configured sinks. If the logger has two configured sinks and the log level is high enough to log to both sinks, then it will.

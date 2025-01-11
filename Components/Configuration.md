@@ -1,6 +1,10 @@
 # Summary
 This page takes an indepth look at the internals of the Configuration class.
 
+### Classes Covered
+1. ConfigurationI
+2. Configuration
+
 ### In-depth Knowledge
 
 #### Responsibilities
