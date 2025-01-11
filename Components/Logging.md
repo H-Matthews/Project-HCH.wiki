@@ -6,8 +6,10 @@ This section gives a couple of examples on how to use the logging library
 
 #### Ex.1 Creating logger w/TextFile
 ```
+#include "utility/inc/Logging/TextFileSink.hpp"
+
 // Create Logger
-std::shared_ptr<Utility::Logger> testLogger
+auto testLogger = std::make_shared<Utility::Logger>("TestLogger");
 
 // Setup TextFileSink
 auto textFileSink = std::make_shared< Utility::TextFileSink >( "./Test", "Test", ".log" );
