@@ -5,6 +5,9 @@ This page takes an indepth look at the internals of the Configuration class.
 1. ConfigurationI
 2. Configuration
 
+### Class Diagram
+[[/images/Simple_Configuration_Diagram.png]]
+
 ### In-depth Knowledge
 
 #### Responsibilities

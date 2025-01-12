@@ -6,6 +6,9 @@ This page takes an indepth look at how the MessageNetwork is implemented.
 2. MessageNode
 3. Message
 
+### Class Diagram
+[[/images/Simple_MessageNetwork_Diagram.png]]
+
 ### In-depth Knowledge
 
 #### General Idea

@@ -8,6 +8,9 @@ This page takes an indepth look at how the internals of the Logging Library work
     - The ColorConsoleSink is used the same as TextFileSinks in the examples, just a different constructor
 4. LogRegistry
 
+### Class Diagram
+[[/images/Simple_Logging_Diagram.png]]
+
 ### QuickStart
 This section gives a couple of examples on how to use the logging library
 
