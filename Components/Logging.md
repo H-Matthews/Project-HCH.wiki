@@ -35,7 +35,7 @@ testLogger->logInfo("This is a Test Message");
 The code above does the following. 
 1. Create a Logger Object. 
     - At this point if you were to try and log something with it, it wouldnt work due to having
-      SINK. The sink that you attach to the logger dictates how your log message is logged.
+      no sinks attached. The sink that you attach to the logger dictates how your log message is logged.
 2. Create the TextfileSink since we would like to log messages to a textfile. 
 3. Attach the sink to the logger object.
     - You can also use the addSinks() method to add multiple sinks
