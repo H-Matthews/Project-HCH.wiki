@@ -8,6 +8,9 @@ This page takes an indepth look at how the StateStack Architecture is implemente
 4. Pause State
 5. Menu State
 
+### Class Diagram
+[[/images/StateStack_ClassDiagram.png]]
+
 ### In-depth Knowledge
 
 #### General Idea
@@ -25,11 +28,11 @@ The main game loop will continously call these three functions:
 1. Handle Event
     - Handles the key presses issued by the Player.
 2. Update
-    - Update states of objects that are to be updated based on player input
+    - Applys game logic to our objects. Usually due to a key the player has pressed.
 3. Draw
-    - After updating, draws the objects to the window
+    - Renders the game objects to our window
 
-The application class, which contains the main game loop, compositionally contains the StateStack object. The StateStack object contains the stack data structure of State Objects. Each State Object contains the handleEvent, Update, and Draw function. This allows each state to have their own functionality. A state is active if it is on the top level of the stack.
+The application class, which contains the main game loop, compositionally contains the StateStack object. The StateStack object contains the stack data structure of State Objects. Each State Object contains the handleEvent, update, and draw functions. This allows each state to have their own functionality. A state is "active" if it is on the top level of the stack.
 
 #### State Transitions
 States must request a state change by calling the following functions.
@@ -39,3 +42,12 @@ States must request a state change by calling the following functions.
     - This will remove all states from the stack, essentially exiting the main game loop
 
 This will add the request to a list. After we are done with a game loop iteration, the statestack will call the function applyPendingChanges() where it will then apply the changes to the underlying stack data structure.
+
+
+#### Flow
+The single StateStack object is in the Application Class. 
+
+Flow:
+1. Application Class calls mStateStack.handleEvent(), mStateStack.update(), mStateStack.draw()
+2. The StateStack, then looks at the top of the stack and determines what state is there.
+3. It grabs that state and calls the States corresponding primary function. For example, if we are in the function mStateStack.handleEvent and the Menu State is on the top of the Stack. It will call the MenuState::handleEvent function.
