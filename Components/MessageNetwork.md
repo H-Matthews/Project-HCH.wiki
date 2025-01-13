@@ -20,7 +20,7 @@ The message network contains the following data structures:
 2. UnSubscriber List
     - std::multimap< Message::ID, std::string > mUnsubscribeList;
 3. Message Queue
-    - std::queue< std::unique_ptr< Message > > mMessageQueue;
+    - std::queue< std::shared_ptr< Message > > mMessageQueue;
 
 ##### Message Publishers
 To be a Message Publisher your class MUST inherit from the Message Node Class. The Message Node Class constructor MUST BE GIVEN a pointer to the MessageNetwork object that it wants to be apart of. 
@@ -29,18 +29,16 @@ The Message Publisher constructor should do the following for best practice:
 1. Set the publisher name that best represents the MessageNode
 2. Create the Messages that this node intends to Publish
     - Note these should be specific messages that inherit from the Message class. For example, If I wanted to create a PlayerActionMessage. I would inherit from the Message Class.
-    - These messages should be stored as unique pointers in the class as well
+    - These messages should be stored as shared pointers in the class as well
 
 3. Then whenever the Publisher intends to send a message. Just invoke the MessageNode::send function. Below is an example
 ```
-std::unique_pointer< PlayerActionMessage > playerAction(Message::ID::PlayerActionMessage);
-send(playerAction.get());
+std::shared_ptr< PlayerActionMessage > playerAction(Message::ID::PlayerActionMessage);
+send(playerAction);
 ```
 
 ##### Message Subscribers
 To be a Message Subscriber your class MUST inherit from the Message Node Class. The Message node class constructor MUST BE GIVEN a pointer to the MessageNetwork object that it wants to be apart of.
-
-IMPORTANT NOTE: The MessageQueue OWNS the message pointer, meaning when the MessageQueue is cleared every iteration, so does the memory for that message. So when a subscriber receives the message via onNotify it CANNOT save that message for future use. If you wish to store and use it for later, you have to clone the message. Otherwise, you will segfault.
 
 The Message Subscriber Constructor should do the following for best practice:
 1. Define the Message IDs it wants to subscribe to by using the MessageNode::subscribeTo function
