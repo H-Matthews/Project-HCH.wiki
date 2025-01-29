@@ -13,7 +13,9 @@ The libraries can be found under the libs directory in the Projects Root Directo
     - Contains the most integral classes to our project such as Configuration, StateStack Architecture, Message Network, and the SceneGraph
 2. Utility
     - Contains functions that are useful to developers such as Logging, and String manipulation
+3. Application
+    - Contains the application game code
 
 ### Application
-The Executable is built from the Applications directory. The source code in this directory are  specific to the game itself that we are building. For example, we will have specific game messages that will inherit from the Messages Class from the Core Library. It will be a more specific implmentation of this generic underlying class. Essentially the Game code will be an extension of the underlying classes in the Core Library
+The main function is located in the top level Application directory. The executable is built by linking the other libraries into the main function.
 
